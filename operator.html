@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operator · Videotron Outing 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#0A1931;color:#fff;font-family:'Segoe UI',Roboto,Arial,sans-serif;min-height:100vh;padding:18px}
+.w{max-width:860px;margin:0 auto}h1{font-size:clamp(20px,3vw,28px);color:#F2C14E;margin-bottom:4px}.sub{opacity:.75;font-size:14px;margin-bottom:16px}
+.card{background:#101f3d;border:1px solid rgba(242,193,78,.35);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:#0b1630;border:1px solid rgba(255,255,255,.15);font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#777}.ok .dot{background:#46d17a}.bad .dot{background:#e5534b}.warn .dot{background:#F2C14E}
+.big{width:100%;font-size:clamp(22px,4vw,34px);font-weight:800;padding:22px;border-radius:18px;border:0;background:#1fa35b;color:#fff;cursor:pointer;letter-spacing:.04em}
+.big:disabled{background:#3a4660;color:#9aa6bd;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.b{padding:14px;border-radius:14px;border:1.5px solid #F2C14E;background:#12306B;color:#fff;font-size:16px;font-weight:700;cursor:pointer}.b:hover{background:#F2C14E;color:#0A1931}.b.red{background:#9b2a2a;border-color:#ff8a80}.b.red:hover{background:#e5534b;color:#fff}
+.k{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}.k b{color:#F2C14E;font-weight:600}
+.t{font-size:clamp(26px,5vw,42px);font-weight:800;color:#F7D774;font-variant-numeric:tabular-nums}
+ol{padding-left:20px;line-height:1.9;font-size:15px}ol li span{opacity:.6;margin-left:8px;font-size:13px}.now{color:#F7D774;font-weight:700}
+.url{display:flex;gap:8px;margin-top:8px}.url input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(242,193,78,.4);background:#0b1630;color:#fff;font-size:13px}
+#msg{min-height:22px;color:#ffb4a8;font-size:14px;margin-top:8px}
+</style></head><body><div class="w">
+<h1>🎛 Operator Videotron</h1><div class="sub">Outing PT Medika Akses Investama 2026 · Delivering Care</div>
+<div class="card"><div class="row"><span class="chip" id="cPe"><i class="dot"></i><span>Layar peserta: mencari…</span></span><span class="chip" id="cLink"><i class="dot"></i><span>Sinkron: …</span></span></div><div id="msg"></div></div>
+<div class="card"><button class="big" id="bPlay">▶ PLAY</button>
+ <div class="grid"><button class="b" id="bMC">🎤 Panggil MC</button><button class="b" id="bSkip">⏭ Lewati intro</button><button class="b" id="bMute">🔊 Suara</button><button class="b red" id="bReplay">↻ Ulang</button><button class="b red" id="bStop">⏹ STOP (layar polos)</button><button class="b" id="bTest">📡 Tes koneksi</button></div></div>
+<div class="card"><div class="row"><div><div style="opacity:.7;font-size:13px">Waktu berjalan</div><div class="t" id="tt">00:00</div></div><div style="text-align:right"><div style="opacity:.7;font-size:13px">Sedang tampil</div><div class="t" style="font-size:clamp(16px,2.6vw,22px)" id="ph">—</div></div></div></div>
+<div class="card"><b style="color:#F2C14E">Urutan acara (perkiraan)</b><ol id="cue"><li data-p="c3,c3b">Pembukaan: logo &amp; tema<span>0:00</span></li><li data-p="c0">Countdown 7 → 1<span>0:17</span></li><li data-p="c1,c2">Kilas balik Outing 2025<span>0:31</span></li><li data-p="c4,c5,c9,c6,c7,c8,c11,c12,c13,c10">Opening (gunungan → DELIVERING CARE)<span>1:12</span></li><li data-p="banner">Banner utama<span>2:30</span></li><li data-p="mc">Pemanggilan MC<span>3:03</span></li></ol></div>
+<div class="card"><b style="color:#F2C14E">Alamat layar peserta</b><div class="url"><input id="uPe" readonly><button class="b" id="cpPe" style="padding:8px 14px">Salin</button></div>
+ <div style="opacity:.7;font-size:13px;margin-top:8px">Buka alamat ini di komputer/layar videotron, lalu <b>klik layar sekali</b> (untuk mengaktifkan suara &amp; layar penuh). Setelah itu cukup kendalikan dari sini.</div></div>
+</div>
+<script>
+const Sync=(()=>{const qs=new URLSearchParams(location.search),room=(qs.get('room')||'medika-outing-2026-k7q4x9').replace(/[^a-zA-Z0-9_-]/g,''),topic='vt-'+room,srv=(qs.get('server')||'https://ntfy.sh').replace(/\/$/,'');
+ const seen=new Set(),hs=[],st={local:false,net:false};let bc=null;
+ function recv(m,via){if(!m||m.v!==1||seen.has(m.id))return;seen.add(m.id);if(seen.size>400){const it=seen.values();for(let i=0;i<200;i++)seen.delete(it.next().value)}
+  if(Math.abs(Date.now()-m.ts)>600000)return;hs.forEach(h=>{try{h(m,via)}catch(e){}})}
+ try{bc=new BroadcastChannel(topic);bc.onmessage=e=>recv(e.data,'local');st.local=true}catch(e){}
+ function send(m,o){o=o||{};m.v=1;m.id=Math.random().toString(36).slice(2)+Date.now().toString(36);m.ts=Date.now();seen.add(m.id);
+  if(bc&&!o.netOnly)try{bc.postMessage(m)}catch(e){}
+  if(!o.localOnly){try{fetch(srv+'/'+topic,{method:'POST',body:JSON.stringify(m)}).then(r=>{st.net=r.ok}).catch(()=>{st.net=false})}catch(e){}}}
+ function sub(){try{const es=new EventSource(srv+'/'+topic+'/sse');es.onopen=()=>{st.net=true};es.onmessage=ev=>{try{const d=JSON.parse(ev.data);if(d.event==='message')recv(JSON.parse(d.message),'net')}catch(e){}};es.onerror=()=>{st.net=false}}catch(e){}}
+ sub();return{send,on:h=>hs.push(h),st,room,topic,srv}})();
+
+const $=id=>document.getElementById(id);let PS=null,PSat=0,PSvia='';
+const LBL={c3:'Pembukaan · logo',c3b:'Pembukaan · tema',c0:'Countdown 7→1',c1:'Kilas balik · judul',c2:'Kilas balik · foto & video',c4:'Opening · gunungan',c5:'Opening · ikon obat',c9:'Opening · wayang',c6:'Opening · tanggal',c7:'Opening · lokasi',c8:'Opening · games',c11:'Opening · RAKER',c12:'Opening · TEAM GAMES',c13:'Opening · Welcome',c10:'Opening · DELIVERING CARE',banner:'Banner utama',mc:'Pemanggilan MC',mulai:'Memulai…',idle:'Menunggu (layar polos)'};
+Sync.on((m,via)=>{if(m.from==='pe'&&m.type==='state'){PS=m;PSat=Date.now();PSvia=via;render()}});
+function cmd(c){Sync.send({from:'op',type:'cmd',cmd:c});}
+function chip(id,cls,txt){const e=$(id);e.className='chip '+cls;e.lastChild.textContent=txt}
+function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function render(){const age=Date.now()-PSat,conn=PS&&((PSvia==='local'&&age<9000)||age<95000);
+ if(!conn){chip('cPe','bad','Layar peserta: belum terdeteksi');$('msg').textContent='Buka alamat layar peserta, lalu klik layar sekali. Jika sudah, cek internet / tombol Tes koneksi.';$('bPlay').disabled=false;$('bPlay').textContent='▶ PLAY'}
+ else{const live=PS.playing;let t=live?PS.t+age/1000:0;
+  if(!PS.armed){chip('cPe','warn','Peserta terhubung · suara BELUM diaktifkan');$('msg').textContent='⚠ Klik sekali di layar peserta supaya suara & layar penuh aktif.'}
+  else if(!PS.ready){chip('cPe','warn','Peserta terhubung · media masih dimuat');$('msg').textContent='Menunggu musik & video selesai dimuat di layar peserta…'}
+  else{chip('cPe','ok','Layar peserta siap'+(PS.mute?' (suara dibisukan)':''));$('msg').textContent=''}
+  $('bPlay').disabled=live;$('bPlay').textContent=live?'▶ SEDANG BERJALAN':'▶ PLAY';$('tt').textContent=fmt(t);$('ph').textContent=LBL[PS.phase]||PS.phase;
+  $('bMute').textContent=PS.mute?'🔇 Suara mati':'🔊 Suara';
+  document.querySelectorAll('#cue li').forEach(li=>li.classList.toggle('now',live&&li.dataset.p.split(',').includes(PS.phase)))}
+ chip('cLink',(Sync.st.local||Sync.st.net)?'ok':'bad','Sinkron: '+(Sync.st.net?'internet ✓':'internet ✗')+' · '+(Sync.st.local?'komputer sama ✓':'—'))}
+$('bPlay').onclick=()=>cmd('play');$('bMC').onclick=()=>{if(confirm('Panggil MC sekarang?'))cmd('mc')};$('bSkip').onclick=()=>{if(confirm('Lewati intro dan langsung ke banner?'))cmd('skip')};
+$('bMute').onclick=()=>cmd('mute');$('bReplay').onclick=()=>{if(confirm('Ulang dari awal?'))cmd('replay')};$('bStop').onclick=()=>{if(confirm('Hentikan dan kembalikan layar peserta ke polos?'))cmd('stop')};
+$('bTest').onclick=()=>{const t0=Date.now(),a=PSat;$('msg').textContent='Mengecek…';Sync.send({from:'op',type:'ping'});setTimeout(()=>{$('msg').textContent=PSat>a?'✓ Tersambung ('+(PSvia==='local'?'komputer yang sama':'lewat internet')+', '+(PSat-t0)+' ms).':'✗ Tidak ada balasan dari layar peserta. Pastikan halaman peserta terbuka & ada internet.'},3500)};
+const base=location.href.replace(/operator\.html.*$/,'').replace(/\/?$/,'/'),q=new URLSearchParams(location.search).get('room');
+$('uPe').value=base+'peserta.html'+(q?'?room='+encodeURIComponent(q):'');$('cpPe').onclick=()=>{$('uPe').select();try{navigator.clipboard.writeText($('uPe').value)}catch(e){document.execCommand('copy')}$('cpPe').textContent='Tersalin ✓';setTimeout(()=>$('cpPe').textContent='Salin',1500)};
+setInterval(render,1000);render();setTimeout(()=>Sync.send({from:'op',type:'ping'}),600);
+</script></body></html>
